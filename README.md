@@ -18,6 +18,7 @@ The page keeps a copy of the purchases on a signed-in device so that it opens fa
 
 - [Architecture](docs/ARCHITECTURE.md): the diagram, step by step, and what is public or private
 - [Maintenance](docs/MAINTENANCE.md): people, changes, fixes and yearly checks
+- [To do](docs/TODO.md): what to build next
 - [Set up](backend/SETUP.md): connect it for the first time
 
 ## Work on it
