@@ -1,36 +1,6 @@
 # Architecture
 
-```mermaid
-flowchart TB
-  subgraph collect["1. Collect, once a week"]
-    costco["Costco.com<br/>receipts and orders"]
-    task["Weekly Claude task<br/>on the home computer"]
-  end
-  subgraph private["2. Store, private Google account"]
-    sheet[("Google Sheet<br/>purchases and prices")]
-    drive[("Drive folder<br/>original receipts, PDF")]
-    door["The door: Apps Script<br/>checks who is asking"]
-  end
-  subgraph public["3. Show, public code"]
-    repo["GitHub repository<br/>code and tests"]
-    page["Web page<br/>GitHub Pages"]
-  end
-  google["Google sign-in"]
-  person(["Family member<br/>phone or computer"])
-
-  costco -->|read only| task
-  task -->|new rows| sheet
-  task -->|new PDFs| drive
-  task -->|weekly summary| mail["Email to the owner"]
-  sheet --> door
-  drive --> door
-  repo -->|tests pass, then publish| page
-  person -->|opens| page
-  page -->|asks who this is| google
-  google -->|signed proof| page
-  page -->|proof, then session| door
-  door -->|purchases, only if on the list| page
-```
+![Receipts are collected weekly into a private Google account. A script checks who is asking before it sends purchases to the public web page.](architecture.svg)
 
 ## What happens when someone opens the app
 

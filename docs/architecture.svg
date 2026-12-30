@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 650" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Costco receipts are collected weekly into a private Google Sheet and Drive folder. A script checks who is asking before it sends purchases to the public web page."><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5a6f86"/></marker></defs><rect width="1040" height="650" fill="#fff"/><rect x="20" y="20" width="270" height="470" rx="18" fill="#eef3f9"/><text x="40" y="52" font-size="18" font-weight="600" fill="#0b56a4">1. Collect</text><text x="40" y="74" font-size="14.5" fill="#4a5a6b">Once a week</text>
+<rect x="370" y="20" width="270" height="470" rx="18" fill="#eef3f9"/><text x="390" y="52" font-size="18" font-weight="600" fill="#0b56a4">2. Store</text><text x="390" y="74" font-size="14.5" fill="#4a5a6b">Private Google account</text>
+<rect x="750" y="20" width="270" height="470" rx="18" fill="#eef3f9"/><text x="770" y="52" font-size="18" font-weight="600" fill="#0b56a4">3. Show</text><text x="770" y="74" font-size="14.5" fill="#4a5a6b">Public code, no purchases</text>
+<path d="M155 172V250" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M155 330V388" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M270 276H330V134H386" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M270 304H386" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M600 172V388" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M470 330V388" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M885 172V388" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M770 410H624" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M620 446H766" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M925 550V470" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M845 470V588H624" fill="none" stroke="#5a6f86" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="40" y="96" width="230" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="155.0" y="129" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">Costco.com</text><text x="155.0" y="152" text-anchor="middle" font-size="14.5" fill="#4a5a6b">Receipts and orders</text>
+<rect x="40" y="254" width="230" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="155.0" y="287" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">Weekly Claude task</text><text x="155.0" y="310" text-anchor="middle" font-size="14.5" fill="#4a5a6b">On the home computer</text>
+<rect x="40" y="392" width="230" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="155.0" y="425" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">Email</text><text x="155.0" y="448" text-anchor="middle" font-size="14.5" fill="#4a5a6b">Weekly summary</text>
+<rect x="390" y="96" width="230" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="505.0" y="129" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">Google Sheet</text><text x="505.0" y="152" text-anchor="middle" font-size="14.5" fill="#4a5a6b">Purchases and prices</text>
+<rect x="390" y="254" width="190" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="485.0" y="287" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">Drive folder</text><text x="485.0" y="310" text-anchor="middle" font-size="14.5" fill="#4a5a6b">Original receipts</text>
+<rect x="390" y="392" width="230" height="76" rx="12" fill="#0b56a4" stroke="#0b56a4" stroke-width="1.5"/><text x="505.0" y="425" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff">The door</text><text x="505.0" y="448" text-anchor="middle" font-size="14.5" fill="#dbe9f8">Script that checks who asks</text>
+<rect x="770" y="96" width="230" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="885.0" y="129" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">GitHub</text><text x="885.0" y="152" text-anchor="middle" font-size="14.5" fill="#4a5a6b">Code and tests</text>
+<rect x="770" y="392" width="230" height="76" rx="12" fill="#0b56a4" stroke="#0b56a4" stroke-width="1.5"/><text x="885.0" y="425" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff">Web page</text><text x="885.0" y="448" text-anchor="middle" font-size="14.5" fill="#dbe9f8">What you see</text>
+<rect x="390" y="550" width="230" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="505.0" y="583" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">Google sign-in</text><text x="505.0" y="606" text-anchor="middle" font-size="14.5" fill="#4a5a6b">Confirms who you are</text>
+<rect x="870" y="550" width="150" height="76" rx="12" fill="#ffffff" stroke="#9db4cc" stroke-width="1.5"/><text x="945.0" y="583" text-anchor="middle" font-size="18" font-weight="600" fill="#14202e">You, family</text><text x="945.0" y="606" text-anchor="middle" font-size="14.5" fill="#4a5a6b">Phone or Mac</text>
+<text x="165" y="216" text-anchor="start" font-size="14.5" fill="#33475b">read only</text>
+<text x="350" y="126" text-anchor="middle" font-size="14.5" fill="#33475b">rows</text>
+<text x="330" y="325" text-anchor="middle" font-size="14.5" fill="#33475b">PDFs</text>
+<text x="895" y="284" text-anchor="start" font-size="14.5" fill="#33475b">published after</text>
+<text x="895" y="303" text-anchor="start" font-size="14.5" fill="#33475b">the tests pass</text>
+<text x="695" y="400" text-anchor="middle" font-size="14.5" fill="#33475b">proof of sign-in</text>
+<text x="695" y="468" text-anchor="middle" font-size="14.5" fill="#33475b">purchases, if</text>
+<text x="695" y="487" text-anchor="middle" font-size="14.5" fill="#33475b">on the list</text>
+<text x="730" y="580" text-anchor="middle" font-size="14.5" fill="#33475b">who is this?</text></svg>
