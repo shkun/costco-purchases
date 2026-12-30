@@ -1,0 +1,18 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import crypto from 'node:crypto'; import { backend, token, b64 } from './fake-google.mjs';
+const signIn = (b, t = token()) => b.post({ action: 'signin', idToken: t });
+test('an allowed account signs in and gets data', () => { const b = backend(), s = signIn(b); assert.ok(s.ok); const d = b.post({ action: 'data', session: s.session }); assert.ok(d.ok); assert.equal(d.tabs.receipts[1][3], 'Sampleville'); assert.ok(d.tabs.receipts.at(-1).join('')); });
+test('no data without a session', () => { const b = backend(); for (const session of [undefined, '', 'a.b', 'a', '..', 'null']) for (const action of ['data', 'receipt']) assert.deepEqual(b.post({ action, session }), { ok: false, error: 'signin' }); });
+test('a page visit shows nothing', () => { assert.deepEqual(JSON.parse(backend().ctx.doGet().text), { ok: true, app: 'costco-purchases' }); });
+test('accounts off the list are refused', () => { const b = backend(); assert.deepEqual(signIn(b, token({ email: 'stranger@example.com' })), { ok: false, error: 'denied' }); assert.equal(signIn(b, token({ email: 'owner@example.com.evil.com' })).error, 'denied'); });
+test('bad Google proofs are refused', () => { const b = backend(); for (const t of [token({ aud: 'other-app' }), token({ exp: 1 }), token({ email_verified: false }), token({ iss: 'https://evil.example' }), token({}, false), '', 'x.y.z']) assert.equal(signIn(b, t).error, 'signin', t); });
+test('junk proofs never reach Google', () => { const b = backend(); signIn(b, 'x.y.z'); signIn(b, token({ aud: 'other' })); assert.equal(b.calls.fetch, 0); });
+test('forged, altered and expired sessions are refused', () => {
+  const b = backend(), s = signIn(b).session, [c, sig] = s.split('.'), mine = b64({ email: 'owner@example.com', exp: Date.now() + 1e9 });
+  const old = b64({ email: 'owner@example.com', exp: 1 }), oldSig = crypto.createHmac('sha256', b.P.SECRET).update(old).digest('base64url');
+  for (const x of [mine + '.' + sig, c + '.' + sig.slice(0, -1), c + '.', mine + '.' + crypto.createHmac('sha256', 'guess').update(mine).digest('base64url'), old + '.' + oldSig]) assert.equal(b.post({ action: 'data', session: x }).error, 'signin'); });
+test('taking someone off the list locks them out at once', () => { const b = backend(), s = signIn(b, token({ email: 'family@example.com' })).session; assert.ok(b.post({ action: 'data', session: s }).ok); b.P.ALLOWED = 'owner@example.com'; assert.equal(b.post({ action: 'data', session: s }).error, 'signin'); });
+test('an empty list lets nobody in', () => { const b = backend({ ALLOWED: '' }); assert.equal(signIn(b).error, 'denied'); assert.equal(signIn(b, token({ email: '' })).error, 'denied'); });
+test('it will not run without its secret', () => { assert.equal(signIn(backend({ SECRET: '' })).error, 'server'); });
+test('Drive links never leave the script', () => { const b = backend(), t = b.raw(JSON.stringify({ action: 'data', session: signIn(b).session })); assert.ok(!/drive\.google|FAKE_FILE/.test(t)); assert.ok(t.includes('"yes"')); });
+test('only receipts in the Sheet can be opened', () => { const b = backend(), session = signIn(b).session; assert.ok(b.post({ action: 'receipt', session, id: '2020-06-20-1200-W' }).data); assert.deepEqual(b.calls.drive, ['FAKE_FILE_ID']); for (const id of ['', 'Receipt ID', 'FAKE_FILE_ID', '2020-01-05-1200-W']) assert.equal(b.post({ action: 'receipt', session, id }).error, 'missing'); });
+test('errors give nothing away', () => { const b = backend(); assert.deepEqual(JSON.parse(b.raw('{')), { ok: false, error: 'server' }); assert.deepEqual(JSON.parse(b.raw('x'.repeat(9000))), { ok: false, error: 'bad' }); });

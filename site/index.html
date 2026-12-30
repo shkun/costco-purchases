@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Costco purchases</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: https://*.googleusercontent.com; font-src 'self'; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="apple-mobile-web-app-title" content="Costco">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<div id="app">
+<header><div class="in"><button class="x" id="mb" aria-label="Menu" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<a class="brand" id="hm" href="#home" aria-label="Costco purchases, go to Home"><span class="logo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v18l2.3-1.6L9.7 21l2.3-1.6 2.3 1.6 2.4-1.6L19 21V3l-2.3 1.4L14.3 3 12 4.4 9.7 3 7.3 4.4z"/><path d="M9 9.5h6M9 13.5h6"/></svg></span><h1>Costco purchases</h1></a>
+<nav id="menu" aria-label="Sections" hidden><a href="#home"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Home</a><a href="#prices"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3h8v8l-9 9-8-8z"/><circle cx="16" cy="8" r="1.3"/></svg>Price drops</a><a href="#insights"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V4M16 20v-7M21 20H3"/></svg>Insights</a><button id="out" type="button">Sign out</button></nav></div></header>
+<main class="wrap">
+<div id="msg" role="status" hidden></div>
+<section id="gate" hidden><h2>Sign in to see your purchases</h2><p class="dim">Only the Google accounts on the owner's list can open this app.</p><div id="gsi"></div><p class="note" id="gateMsg" role="status"></p></section>
+<div class="cols" id="cols" hidden><div id="left">
+<section id="home">
+ <div id="top">
+ <div class="hero"><p id="sum"><b>&nbsp;</b><span>Loading your purchases…</span></p><div class="bars" id="bars" role="group" aria-label="Spending by month. Press a month to show only that month."></div></div>
+ <div class="views" id="views" role="group" aria-label="Show purchases by"></div>
+ <div class="tools"><input id="q" type="search" placeholder="Search product, place or date" aria-label="Search product, item number, category, place or date"><button class="btn" id="fb" type="button" aria-expanded="false" aria-controls="fp"></button></div>
+ <div id="fp" hidden><select id="type" aria-label="Type"></select><select id="loc" aria-label="Place"></select><label><span>From</span><input id="from" type="date" required></label><label><span>To</span><input id="to" type="date" required></label>
+ <button class="btn" id="csv" type="button" hidden>Download CSV</button><button class="btn" id="clear" type="button">Clear filters</button></div>
+ <div id="chips"></div>
+ </div>
+ <div id="catHead" hidden></div>
+ <div class="res"><p id="count" aria-live="polite"></p></div>
+ <table><thead id="th"></thead><tbody id="tb"></tbody></table><p><button class="btn" id="more" type="button" hidden>Show more</button></p>
+</section>
+<section id="prices" hidden>
+ <div class="sec"><h2>Still inside the price adjustment window</h2><p class="dim" id="pwNote"></p><table><thead><tr><th>Product</th><th>Bought</th><th class="n">Paid each</th><th class="n">Claim by</th></tr></thead><tbody id="pw"></tbody></table></div>
+ <div class="sec"><h2>What the weekly check found</h2><table><thead><tr><th>Product</th><th>Current price</th><th class="n">Refund</th><th>Result</th></tr></thead><tbody id="pk"></tbody></table></div>
+</section>
+<section id="insights" hidden>
+ <h2 class="ih" id="iLead">Loading your insights…</h2><p class="dim" id="iSpan"></p>
+ <div class="kp" id="iK"></div>
+ <div class="sec"><h2>Recommendations</h2><p class="dim">Worked out from your receipts. They update as new ones are added.</p><div class="tp" id="iT"></div></div>
+ <div class="two"><div><h2>Where the money goes</h2><p class="dim">After discounts and returns, before tax</p><div id="iC"></div></div>
+ <div><h2>Spending by month</h2><p class="dim">After discounts and returns, before tax</p><div class="mc" id="iM"></div><div class="rd" id="iR" aria-live="polite"></div></div></div>
+ <div class="two"><div><h2>Warehouse and online</h2><p class="dim">Before tax. A return counts against the place where you bought the item.</p><div class="scroll"><table><thead><tr><th>Place</th><th class="n">Orders</th><th class="n">Spent</th><th class="n">Average</th><th class="n">Discounts</th></tr></thead><tbody id="iP"></tbody></table></div></div>
+ <div><h2>Executive 2% Reward</h2><p class="dim">Costco pays this once a year on most purchases, before tax. Gas, deposits and donations earn nothing.</p><table><tbody id="iE"></tbody></table></div></div>
+ <div class="two"><div><h2>Costco Visa cash back at Costco</h2><p class="dim">Estimated on the full charge with tax, less refunds. Trips paid with another card are left out, and online orders are assumed to be on this card.</p><div class="scroll"><table><thead><tr><th>Place</th><th class="n">Charged</th><th class="n">Rate</th><th class="n">Cash back</th></tr></thead><tbody id="iV"></tbody></table></div><p id="iB"></p></div>
+ <div><h2>Prices of your regulars</h2><p class="dim">Bought on four or more trips. Usual is the middle price of earlier trips, before discounts. Meat is left out because it is priced by weight.</p><div class="scroll"><table><thead><tr><th>Item</th><th class="n">Usual</th><th class="n">Last paid</th><th class="n">Change</th></tr></thead><tbody id="iU"></tbody></table></div><p><button class="btn" id="iAll" type="button" hidden>Show all</button></p></div></div>
+ <div class="sec"><h2>What you buy most</h2><p class="dim">Top 12 by spending. Cash back is estimated on the price before tax, so the Visa amounts are slightly low for taxed items.</p>
+ <div class="pk"><select id="iPp" aria-label="Place"><option value="All">Warehouse and online</option><option>Warehouse</option><option>Online</option></select><select id="iPc" aria-label="Category"><option value="">All categories</option></select></div>
+ <div class="scroll"><table><thead><tr><th>Item</th><th class="n">Trips</th><th class="n">Units</th><th class="n">Spent</th><th class="n">Executive 2%</th><th class="n">Visa 2%</th><th class="n">Total back</th></tr></thead><tbody id="iTop"></tbody></table></div></div>
+</section>
+</div><aside id="side" hidden aria-label="Details"></aside></div></main></div>
+<script src="js/insights.js"></script><script src="js/data.js"></script><script src="js/app.js"></script>
+</body></html>
