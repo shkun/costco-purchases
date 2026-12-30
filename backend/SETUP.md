@@ -6,7 +6,7 @@ Do this once, on a computer. It takes about 15 minutes. Emails and links to the 
 
 1. Open <https://console.cloud.google.com/auth/overview>. Create a project named `Costco purchases` if it asks for one.
 2. Press **Get started**. App name `Costco purchases`, your email for support and contact, audience **External**. Create.
-3. Under **Audience**, press **Publish app**. The app asks only for a name and an email, so Google needs no review. This does not let anyone in: the list in step 2 does that.
+3. Under **Audience**, leave the status as **Testing** and add yourself and your family under **Test users**. Publishing the app works too, but is not needed. Neither one lets anyone see purchases: the list in step 2 does that.
 4. Under **Clients**, press **Create client**, choose **Web application**, and add this under **Authorized JavaScript origins**: `https://YOUR-GITHUB-NAME.github.io` (no path, no slash at the end).
 5. Copy the **Client ID**. It ends in `.apps.googleusercontent.com`. It is not a secret. The client secret is not used.
 
@@ -40,6 +40,4 @@ In the repository, **Settings > Pages > Source** must be **GitHub Actions**.
 
 ## Later
 
-- **Add or remove a person:** edit `ALLOWED`. No new deployment is needed.
-- **Sign everyone out:** delete `SECRET` in Script properties and run `setup` again.
-- **Change Code.gs:** paste it, then **Deploy > Manage deployments > Edit > New version**, so that the URL stays the same.
+Adding people, changing things and fixing problems: see [Maintenance](../docs/MAINTENANCE.md).
