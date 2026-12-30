@@ -14,8 +14,9 @@ If receipts are missing, see [When something breaks](#when-something-breaks).
 
 **Add someone**
 1. Sheet > **Extensions > Apps Script > Project Settings > Script properties**: add their Google email to `ALLOWED`, after a comma.
-2. If the Google sign-in is still in **Testing**: <https://console.cloud.google.com/auth/audience> > **Test users > Add users**.
-3. Send them the link. They see all purchases and original receipts, including the membership number, and the address on online orders.
+2. Send them the link. They see all purchases and original receipts, including the membership number, and the address on online orders.
+
+That is the only place. The Google sign-in is published (**In production**), so there is no list of test users to keep. Anyone can reach the sign-in button, but only people in `ALLOWED` get any purchases.
 
 **Remove someone:** delete their email from `ALLOWED`. They are locked out at once. The copy on their device goes the next time the app connects.
 
@@ -41,6 +42,20 @@ Two things to watch:
 
 **Undo a bad change to the Sheet:** **File > Version history**.
 
+## Google sign-in settings
+
+These are at <https://console.cloud.google.com/auth/overview>. Leave them as they are:
+
+| Page | Setting | Value |
+|---|---|---|
+| Audience | Publishing status | **In production** |
+| Branding | Home page | The site's address |
+| Branding | Privacy policy | The site's address, then `privacy.html` |
+| Branding | Logo | Empty. A logo makes Google ask for a review |
+| Clients | Authorized JavaScript origins | The site's address without the path |
+
+Keep `site/privacy.html` online, because Google links to it. Update it if the app starts to use or keep anything new.
+
 ## When something breaks
 
 | What you see | Likely cause | Fix |
@@ -49,7 +64,8 @@ Two things to watch:
 | No **Show original receipt** button | The PDF was not saved that week | Nothing. The task tries again on its next run |
 | "Your purchases couldn't be loaded" | The script lost its permission or has an error | In Apps Script, run `setup`. For details see **Executions** |
 | Your account isn't on the list | Email missing or misspelled in `ALLOWED` | Correct it |
-| Google says access is blocked | Not a test user | Add them under **Audience > Test users** |
+| Google says access is blocked | The sign-in went back to **Testing** | Press **Publish app** on the [Audience page](https://console.cloud.google.com/auth/audience) |
+| **Publish app** is gray | A link is missing on the **Branding** page | Fill in the home page and privacy policy links, save, and reload |
 | Google says the origin is not allowed | The site's address changed | Add the new one under **Clients > Authorized JavaScript origins** |
 | It asks to sign in every time | `CLIENT_ID` in Script properties differs from `site/data/settings.json` | Make them the same |
 | A change to the page does not show | Tests failed, or an old copy is open | Look at the **Actions** tab, then reload the page |
