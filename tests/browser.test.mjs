@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import { chromium } from 'playwright'; import { backend, token, CLIENT } from './fake-google.mjs';
-const TYPE = { html: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json', woff2: 'font/woff2' }, API = 'https://script.google.com/macros/s/test/exec';
+const TYPE = { html: 'text/html', css: 'text/css', js: 'text/javascript', json: 'application/json', woff2: 'font/woff2', svg: 'image/svg+xml', png: 'image/png', webmanifest: 'application/manifest+json' }, API = 'https://script.google.com/macros/s/test/exec';
 async function open(t, { email = 'owner@example.com', size = { width: 390, height: 760 } } = {}) {
   const b = backend(), browser = await chromium.launch(); t.after(() => browser.close());
   const ctx = await browser.newContext({ viewport: size }), errors = [], state = { down: false };
@@ -23,3 +23,5 @@ for (const [name, size] of [['phone', { width: 390, height: 760 }], ['computer',
   await page.click('#fb'); await page.selectOption('#type', 'Gas'); assert.match(await page.innerText('#count'), /1 receipt|1 product/); const [d] = await Promise.all([page.waitForEvent('download'), page.click('#csv')]); assert.match(d.suggestedFilename(), /\.csv$/); await page.click('#clear');
   for (const [h, sel] of [['insights', '#iTop tr'], ['prices', '#pw tr']]) { await page.click('#mb'); await page.click(`#menu a[href="#${h}"]`); await page.waitForSelector(sel); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0); }
   await page.click('#hm'); await page.waitForSelector('#views', { state: 'visible' }); assert.deepEqual(o.errors, []); });
+test('has its own home screen icon and name', async () => { const html = fs.readFileSync('site/index.html', 'utf8'), m = JSON.parse(fs.readFileSync('site/manifest.webmanifest', 'utf8')); assert.match(html, /rel="apple-touch-icon"[^>]*href="icons\/icon-180\.png"/); assert.match(html, /apple-mobile-web-app-title" content="Costco"/);
+  for (const [f, n] of [['icons/icon-180.png', 180], ...m.icons.map((i) => [i.src, +i.sizes.split('x')[0]])]) { const b = fs.readFileSync('site/' + f); assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [n, n]); } });
